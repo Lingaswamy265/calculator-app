@@ -1,0 +1,113 @@
+/* Basic Setup and Background Gradient */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(45deg, #a8c0ff, #3f2b96);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Calculator Main Container Styling */
+.calculator {
+    width: 320px;
+    padding: 20px;
+    border-radius: 30px; /* More rounded corners */
+    background: #e0e0e0;
+    /* This creates the 3D "pushed out" effect */
+    box-shadow: 20px 20px 60px black, 
+                -20px -20px 60px #0000;
+}
+
+/* Display Screen Styling */
+#display {
+    width: 100%;
+    height: 70px;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    padding: 20px;
+    font-size: 2.5em;
+    text-align: right;
+    color: #0d0c0f;
+    background: #e0e0e0;
+    border-radius: 20px;
+    /* Inset shadow to make display look pushed in */
+    box-shadow: inset 8px 8px 15px #bebebe,
+                inset -8px -8px 15px #ffffff;
+}
+
+#display::placeholder {
+    color: #9a9a9a;
+}
+
+/* Button Grid Layout */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px; /* Spacing between buttons */
+}
+
+/* General Button Styling */
+.btn {
+    height: 60px;
+    border: none;
+    outline: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #555;
+    background: #e0e0e0;
+    border-radius: 15px; /* Rounded buttons */
+    /* Outset shadow for buttons */
+    box-shadow: 5px 5px 10px rgb(24, 21, 21),
+                -5px -5px 10px #ffffff;
+    transition: all 0.1s ease-in-out;
+}
+
+/* Style for when a button is clicked */
+.btn:active {
+    font-size: 1.45em; /* Slightly smaller text on click */
+    /* Inset shadow to create a "pressed in" effect */
+    box-shadow: inset 5px 5px 10px #bebebe,
+                inset -5px -5px 10px #ffffff;
+}
+
+/* Specific Button Colors */
+.operator {
+    color: #ff6f61; /* Vibrant color for operators */
+}
+
+.equals {
+    grid-column: span 2; /* Make equals button wider */
+    background: #4caf50; /* Green color */
+    color: #fff;
+    box-shadow: 5px 5px 10px #388e3c, /* Darker shadow for color */
+                -5px -5px 10px #66bb6a; /* Lighter highlight */
+}
+
+.equals:active {
+    box-shadow: inset 5px 5px 10px #388e3c,
+                inset -5px -5px 10px #66bb6a;
+}
+
+.zero {
+    grid-column: span 2; /* Make zero button wider */
+}
+
+/* --- RESPONSIVENESS --- */
+/* For screens smaller than 360px (small mobile phones) */
+@media (max-width: 360px) {
+    .calculator {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        padding: 15px;
+        box-shadow: none;
+    }
+
+    .btn {
+        height: 55px;
+        font-size: 1.2em;
+    }
+}
